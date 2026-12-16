@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editar dirección - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles/normalize.css" rel="stylesheet"/>
+<link href="../styles/template_grid3.css" rel="stylesheet"/>
+<link href="../styles/style.css" rel="stylesheet"/>
+<link href="address.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header class="barra" id="cabecera"></header>
+<main class="direcciones">
+<div class="container">
+<div class="row centrado">
+<div class="col-8">
+<div class="caja-form">
+<h1>Editar dirección</h1>
+<p>Modifica los datos de tu dirección.</p>
+<form id="addressForm" novalidate="">
+<div class="row">
+<div class="col-12 campo">
+<label for="nombre">Nombre *</label>
+<input disabled="" id="nombre" maxlength="30" placeholder="Ej: Casa, Oficina..." required="" type="text"/>
+</div>
+</div>
+<div class="row">
+<div class="col-4 campo">
+<label for="pais">País *</label>
+<select disabled="" id="pais" required="">
+<option value="">Selecciona...</option>
+</select>
+</div>
+<div class="col-4 campo">
+<label for="provincia">Provincia *</label>
+<select disabled="" id="provincia" required=""></select>
+</div>
+<div class="col-4 campo">
+<label for="ciudad">Ciudad *</label>
+<select disabled="" id="ciudad" required=""></select>
+</div>
+</div>
+<div class="row">
+<div class="col-6 campo">
+<label for="calle">Calle *</label>
+<input disabled="" id="calle" placeholder="Ej: Calle Mayor" required="" type="text"/>
+</div>
+<div class="col-3 campo">
+<label for="numero">Número *</label>
+<input disabled="" id="numero" min="1" placeholder="Ej: 12" required="" type="number"/>
+</div>
+<div class="col-3 campo">
+<label for="letra">Letra</label>
+<input disabled="" id="letra" maxlength="1" pattern="[A-Za-z]" placeholder="Ej: B" type="text"/>
+</div>
+</div>
+<div class="row">
+<div class="col-6 campo">
+<label for="codigoPostal">Código postal *</label>
+<input disabled="" id="codigoPostal" pattern="[0-9]{5}" placeholder="Ej: 08001" required="" type="text"/>
+</div>
+</div>
+<p class="error-formulario" id="error-message"></p>
+<div class="boton-centro">
+<button class="boton-azul" disabled="" id="guardar" type="button">Guardar cambios</button>
+</div>
+</form>
+<p><a class="volver" href="address.html">Volver a mis direcciones</a></p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer id="contacto"></footer>
+</body>
+</html>

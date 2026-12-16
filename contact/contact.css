@@ -1,0 +1,120 @@
+.contactar {
+    padding: 40px 0 80px;
+}
+
+.contactar h1 {
+    font-size: 32px;
+    margin-top: 0;
+}
+
+.contactar [class*="col-"] {
+    margin-bottom: 20px;
+}
+
+.form-contacto {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid var(--frosted-mist);
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.form-contacto label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.form-contacto input,
+.form-contacto textarea {
+    font: inherit;
+    border: 1px solid var(--frosted-mist);
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 16px;
+    resize: vertical;
+}
+
+.form-contacto button {
+    background-color: var(--baltic-navy);
+    color: var(--polar-snow);
+    border: none;
+    border-radius: 4px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.form-contacto .campo input,
+.form-contacto .campo textarea {
+    margin-bottom: 0;
+}
+
+.form-contacto [aria-invalid="true"] {
+    border-color: var(--rojo-oferta);
+}
+
+.error-campo,
+.error-envio {
+    color: var(--rojo-oferta);
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+.error-envio {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.nota-obligatorios {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0 0 16px;
+}
+
+.mensaje-enviado {
+    margin-top: 12px;
+    color: var(--baltic-navy);
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.datos-contacto {
+    background-color: var(--baltic-navy);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.datos-contacto a,
+.datos-contacto p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--polar-snow);
+    margin: 0 0 14px;
+}
+
+.datos-contacto p {
+    margin-bottom: 0;
+}
+
+.datos-contacto i {
+    width: 20px;
+    text-align: center;
+    color: var(--glacier-blue);
+}
+
+.mapa {
+    width: 100%;
+    height: 260px;
+    border: 0;
+    border-radius: 8px;
+}

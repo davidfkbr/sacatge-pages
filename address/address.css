@@ -1,0 +1,206 @@
+:root {
+    --nordic-night: #000F08;
+    --baltic-navy: #313D64;
+    --glacier-blue: #6CA8D0;
+    --frosted-mist: #C9D3DC;
+    --polar-snow: #F7F7F2;
+}
+
+.direcciones {
+    background-color: var(--frosted-mist);
+    color: var(--nordic-night);
+    padding: 40px 0;
+    min-height: 70vh;
+}
+
+.direcciones h1 {
+    margin-top: 0;
+    color: var(--baltic-navy);
+}
+
+.direcciones-botones {
+    margin-bottom: 20px;
+}
+
+.direcciones-botones .boton-azul {
+    margin-top: 0;
+    text-decoration: none;
+}
+
+.columna-tarjeta {
+    margin-bottom: 20px;
+}
+
+.tarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background-color: var(--polar-snow);
+    border-radius: 8px;
+    padding: 20px;
+    height: 100%;
+}
+
+.tarjeta h2 {
+    margin: 0 0 5px 0;
+    font-size: 20px;
+    color: var(--nordic-night);
+}
+
+.tarjeta p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.tarjeta .tipo {
+    color: var(--baltic-navy);
+    font-weight: bold;
+}
+
+.tarjeta-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-botones button {
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    color: var(--polar-snow);
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-editar {
+    background-color: var(--glacier-blue);
+}
+
+.btn-editar:hover {
+    background-color: var(--baltic-navy);
+}
+
+.btn-eliminar {
+    background-color: #ff0000;
+}
+
+.btn-eliminar:hover {
+    background-color: #c90606;
+}
+
+.error-borrar {
+    color: var(--baltic-navy);
+    font-weight: bold;
+}
+
+.centrado {
+    justify-content: center;
+}
+
+.caja-form {
+    background-color: var(--polar-snow);
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.caja-form h1 {
+    font-size: 26px;
+}
+
+.caja-form>p {
+    font-size: 14px;
+}
+
+.campo {
+    margin-bottom: 14px;
+}
+
+.campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: var(--nordic-night);
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--frosted-mist);
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+    color: var(--nordic-night);
+}
+
+.campo-radios {
+    border: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0 0 14px;
+    min-width: 0;
+}
+
+.campo-radios legend {
+    padding: 0;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: var(--nordic-night);
+}
+
+.opciones-radio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.campo .opciones-radio label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.campo input[type="radio"] {
+    width: auto;
+    margin: 0;
+    accent-color: var(--baltic-navy);
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid var(--glacier-blue);
+}
+
+.caja-form .boton-azul {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.volver {
+    color: var(--baltic-navy);
+    font-weight: bold;
+}
+
+.boton-centro {
+    text-align: center;
+}
+
+.error-formulario {
+    color: #b3261e;
+    font-weight: bold;
+    min-height: 18px;
+}
+
+.caja-form input.error,
+.caja-form select.error {
+    border: 2px solid #b3261e;
+    outline-color: #b3261e;
+}

@@ -1,0 +1,10 @@
+:root {
+    --nordic-night: #000F08;
+    --baltic-navy: #313D64;
+    --glacier-blue: #6CA8D0;
+    --frosted-mist: #C9D3DC;
+    --polar-snow: #F7F7F2;
+    --rojo-oferta: #C62828;
+    --color-accion: var(--baltic-navy);
+    --color-accion-hover: var(--nordic-night);
+}

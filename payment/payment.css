@@ -1,0 +1,634 @@
+/* =========================================================
+   Pasarela de pago (payment.html)
+   Colores: variables de styles/colores.css
+   ========================================================= */
+
+.pagament {
+    --vora-camp: #8c97ac;      /* frosted-mist más oscuro: el borde de los campos se ve mejor */
+    --vermell-error: #b3261e;
+    background-color: var(--frosted-mist);
+    padding: 30px 0 60px;
+}
+
+/* Bloques con display: grid/flex dejarían de ocultarse con el atributo hidden */
+.pagament [hidden] {
+    display: none !important;
+}
+
+/* ---------- Título ---------- */
+
+.tornar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--baltic-navy);
+}
+
+.tornar:hover {
+    text-decoration: underline;
+}
+
+.pagament h1 {
+    margin: 10px 0 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--glacier-blue);
+    font-size: 32px;
+    color: var(--nordic-night);
+}
+
+.pagament h1:focus {
+    outline: none;
+}
+
+/* ---------- Distribución: formulario a la izquierda, resumen a la derecha ---------- */
+
+.checkout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.caixa,
+.checkout-lateral {
+    background-color: var(--polar-snow);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.caixa h2,
+.resum h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    font-size: 20px;
+    color: var(--nordic-night);
+}
+
+.num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--baltic-navy);
+    color: var(--polar-snow);
+    font-size: 14px;
+}
+
+/* ---------- Campos ---------- */
+
+.etiqueta,
+.camp label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--nordic-night);
+}
+
+.pagament select,
+.pagament input[type="text"],
+.pagament input[type="email"],
+.pagament input[type="tel"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--vora-camp);
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: var(--nordic-night);
+    font: inherit;
+    font-size: 15px;
+}
+
+.pagament select:focus,
+.pagament input:focus {
+    outline: 2px solid var(--glacier-blue);
+    outline-offset: 1px;
+}
+
+.pagament input.error,
+.pagament select.error {
+    border: 2px solid var(--vermell-error);
+}
+
+.ajuda {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+p.etiqueta {
+    margin-top: 0;
+}
+
+/* Camps obligatoris */
+.obligatori {
+    color: var(--vermell-error);
+}
+
+.nota-obligatoris {
+    margin: 0;
+    font-size: 14px;
+    color: var(--nordic-night);
+}
+
+/* Ajuda i error baix de cada camp (buits no ocupen lloc) */
+.ajuda-camp,
+.error-camp {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.error-camp {
+    font-weight: bold;
+    color: var(--vermell-error);
+}
+
+.error-camp:empty {
+    display: none;
+}
+
+.ajuda a,
+.nota a,
+.confirmacio p a {
+    color: var(--baltic-navy);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ---------- Métodos de pago (tarjetas con radio) ---------- */
+
+.opcions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.opcio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #ffffff;
+    border: 1px solid var(--frosted-mist);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.opcio:hover {
+    border-color: var(--glacier-blue);
+}
+
+/* La opción marcada se resalta con el borde azul oscuro */
+.opcio:has(input:checked) {
+    border-color: var(--baltic-navy);
+    box-shadow: 0 0 0 1px var(--baltic-navy);
+}
+
+/* Si no se ha elegido método de pago, el JS marca el primer radio con .error
+   (solo el radio: los campos de la tarjeta también están dentro de .opcions) */
+.opcions:has(> .opcio input[type="radio"].error) .opcio {
+    border-color: var(--vermell-error);
+}
+
+.opcio input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--baltic-navy);
+    cursor: pointer;
+}
+
+.opcio-text {
+    flex: 1;
+    min-width: 0;
+    font-weight: bold;
+    color: var(--nordic-night);
+}
+
+.opcio-icones {
+    display: flex;
+    gap: 6px;
+    font-size: 26px;
+    color: var(--baltic-navy);
+}
+
+/* template_grid3.css pone padding a toda clase que contenga "col", y el icono del banco
+   (fa-building-columns) la contiene: por eso salía descentrado */
+.opcio-icones svg,
+.opcio-icones i {
+    padding: 0;
+}
+
+/* Datos del método elegido (tarjeta, PayPal, Bizum...) */
+.dades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    padding: 18px 16px;
+    background-color: #ffffff;
+    border: 1px solid var(--frosted-mist);
+    border-left: 4px solid var(--baltic-navy);
+    border-radius: 8px;
+}
+
+.camp-ample {
+    grid-column: 1 / -1;
+}
+
+.dades-text {
+    display: block;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- Resumen del pedido ---------- */
+
+/* payment.js pinta cada fila con 6 celdas: foto, producto, precio, cantidad, descuento y subtotal.
+   Aquí cada fila se coloca como en el mockup:
+     [foto]  Nombre del producto                 Subtotal
+     [foto]  Precio × Cantidad · Descuento %
+   Las filas 1fr de arriba y abajo centran el texto respecto a la foto. */
+.resum-taula,
+.resum-taula thead,
+.resum-taula tbody {
+    display: block;
+    width: 100%;
+}
+
+/* Cabecera: se ven "Producto" y "Subtotal", encima de sus columnas.
+   Imagen, Precio, Cantidad y Descuento se quedan para el lector de pantalla
+   (en la segunda línea de cada producto ya se ve qué es cada número) */
+.resum-taula thead tr {
+    position: relative;
+    grid-template-rows: auto;
+    grid-template-areas: "foto nom nom nom sub";
+    padding: 0 0 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--vora-camp);
+}
+
+.resum-taula th {
+    padding: 0;
+    font-size: 13px;
+    text-align: left;
+    color: var(--nordic-night);
+}
+
+.resum-taula th:nth-child(2) {
+    grid-area: nom;
+    margin-left: 6px;
+}
+
+.resum-taula th:nth-child(6) {
+    grid-area: sub;
+    text-align: right;
+}
+
+.resum-taula th:nth-child(1),
+.resum-taula th:nth-child(3),
+.resum-taula th:nth-child(4),
+.resum-taula th:nth-child(5) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.resum-taula tr {
+    display: grid;
+    grid-template-columns: 56px auto auto minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+        "foto .    .   .   .  "
+        "foto nom  nom nom sub"
+        "foto preu qty dte dte"
+        "foto .    .   .   .  ";
+    column-gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--vora-camp);
+}
+
+.resum-taula tr:first-child {
+    padding-top: 0;
+}
+
+/* Carrito vacío: una sola celda con el aviso, como en la página del carrito */
+.resum-taula tr.buit {
+    display: block;
+}
+
+.resum-taula tr.buit td {
+    font-size: 14px;
+}
+
+.resum-taula td {
+    padding: 0;
+    font-size: 13px;
+}
+
+.resum-taula td:nth-child(1) {
+    grid-area: foto;
+    align-self: center;
+}
+
+.resum-taula img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 1px solid var(--frosted-mist);
+    border-radius: 6px;
+}
+
+.resum-taula td:nth-child(2) {
+    grid-area: nom;
+    margin-left: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.3;
+    color: var(--nordic-night);
+}
+
+.resum-taula td:nth-child(3) {
+    grid-area: preu;
+    margin: 4px 0 0 6px;
+}
+
+.resum-taula td:nth-child(4) {
+    grid-area: qty;
+    margin-top: 4px;
+}
+
+.resum-taula td:nth-child(4)::before {
+    content: "× ";
+}
+
+.resum-taula td:nth-child(5) {
+    grid-area: dte;
+    margin-top: 4px;
+}
+
+.resum-taula td:nth-child(5)::before {
+    content: "· Descuento ";
+}
+
+.resum-taula td:nth-child(6) {
+    grid-area: sub;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-align: right;
+    color: var(--nordic-night);
+}
+
+.resum-totals {
+    margin: 14px 0 0;
+}
+
+.resum-totals div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    font-size: 15px;
+}
+
+.resum-totals dt,
+.resum-totals dd {
+    margin: 0;
+}
+
+.resum-totals dd {
+    white-space: nowrap;
+}
+
+.resum-totals .resum-total {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 2px solid var(--baltic-navy);
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--nordic-night);
+}
+
+/* ---------- Botón y mensajes ---------- */
+
+.checkout-accions {
+    margin-top: 20px;
+}
+
+/* Casilla de condiciones: encima del botón, y se marca pulsando también el texto */
+.acceptar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;        /* la fila mide 44px de alto: lo mínimo cómodo para pulsar con el dedo */
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--nordic-night);
+    cursor: pointer;
+}
+
+.acceptar input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--baltic-navy);
+    cursor: pointer;
+}
+
+.acceptar a {
+    color: var(--baltic-navy);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Si se confirma sin marcarla, el JS le pone .error: en rojo hasta que se marque */
+.acceptar:has(input.error:not(:checked)) {
+    color: var(--vermell-error);
+}
+
+.pagament .acceptar input.error:not(:checked) {
+    outline: 2px solid var(--vermell-error);
+    outline-offset: 2px;
+}
+
+.boto-principal {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--baltic-navy);
+    color: var(--polar-snow);
+    font: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.boto-principal:hover {
+    background-color: var(--nordic-night);
+}
+
+.boto-principal:focus-visible {
+    outline: 3px solid var(--glacier-blue);
+    outline-offset: 2px;
+}
+
+.boto-principal:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#missatge {
+    margin: 12px 0 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#missatge:empty {
+    margin: 0;
+}
+
+#missatge.error {
+    color: var(--vermell-error);
+}
+
+.nota {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ---------- Pedido realizado (ocupa el sitio del formulario) ---------- */
+
+.confirmacio h2 {
+    display: block;
+}
+
+.confirmacio p {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.confirmacio-enllacos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.confirmacio-enllacos .boto-principal {
+    width: auto;
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+/* ---------- Móvil y tablet: casilla de condiciones más grande y más separada del enlace ---------- */
+
+@media only screen and (max-width: 991px) {
+    .acceptar {
+        gap: 14px;
+        align-items: center;
+    }
+
+    .acceptar input {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* ---------- Tablet y ordenador: el resumen acompaña al hacer scroll ---------- */
+
+@media only screen and (min-width: 768px) {
+    .checkout-lateral {
+        position: sticky;
+        top: 100px;
+    }
+
+    /* Con muchos productos la lista hace scroll y el botón sigue a la vista */
+    .resum-taula tbody {
+        max-height: 40vh;
+        overflow-y: auto;
+    }
+}
+
+/* ---------- Móvil: resumen arriba, formulario y botón al final ---------- */
+
+@media only screen and (max-width: 767px) {
+    .pagament {
+        padding: 20px 0 40px;
+    }
+
+    .pagament h1 {
+        margin-bottom: 20px;
+        font-size: 26px;
+    }
+
+    .checkout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .checkout-form {
+        gap: 20px;
+    }
+
+    /* El aside "desaparece" y sus hijos se pueden ordenar por separado */
+    .checkout-lateral {
+        display: contents;
+    }
+
+    .resum {
+        order: -1;
+        padding: 20px 16px;
+        border-radius: 8px;
+        background-color: var(--polar-snow);
+    }
+
+    .checkout-accions {
+        order: 1;
+        margin-top: 0;
+    }
+
+    .caixa {
+        padding: 20px 16px;
+    }
+
+    .opcio {
+        padding: 12px;
+    }
+
+    /* Al confirmar, los datos del pedido van antes que el resumen */
+    .confirmacio {
+        order: -2;
+    }
+}

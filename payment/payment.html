@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Finalizar compra - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles/normalize.css" rel="stylesheet"/>
+<link href="../styles/template_grid3.css" rel="stylesheet"/>
+<link href="../styles/style.css" rel="stylesheet"/>
+<link href="payment.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main class="pagament">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<a class="tornar" href="../cart/cart.html" id="tornar"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Volver al carrito</a>
+<h1 id="titolPagina" tabindex="-1">Finalizar compra</h1>
+</div>
+</div>
+<div class="checkout">
+<form class="checkout-form" id="formPagament" novalidate="">
+<p class="nota-obligatoris">Los campos con <span class="obligatori">*</span> son obligatorios.</p>
+<section aria-labelledby="titolAdreca" class="caixa">
+<h2 id="titolAdreca"><span class="num">1</span> Dirección de envío</h2>
+<p class="etiqueta" id="etiquetaAdreca">Enviar a <span aria-hidden="true" class="obligatori">*</span></p>
+<!-- payment.js pinta un radio per cada adreça d'enviament del client -->
+<div aria-labelledby="etiquetaAdreca" aria-required="true" class="opcions" id="adreces" role="radiogroup"></div>
+<p class="ajuda" id="ajudaAdreca">¿Quieres recibirlo en otro sitio? <a href="../address/addressAfegir.html">Añade una dirección nueva</a></p>
+</section>
+<section aria-labelledby="titolPagament" class="caixa">
+<h2 id="titolPagament"><span class="num">2</span> Método de pago</h2>
+<div class="opcions">
+<label class="opcio">
+<input checked="" disabled="" name="pagament" required="" type="radio" value="Credit Card"/>
+<span class="opcio-text">Tarjeta de crédito o débito</span>
+<span aria-hidden="true" class="opcio-icones">
+<i class="fa-brands fa-cc-visa"></i>
+<i class="fa-brands fa-cc-mastercard"></i>
+</span>
+</label>
+<div class="dades" id="dadesTargeta">
+<div class="camp camp-ample">
+<label for="titular">Titular de la tarjeta <span aria-hidden="true" class="obligatori">*</span></label>
+<input aria-describedby="titularError" autocomplete="cc-name" disabled="" id="titular" maxlength="80" minlength="3" placeholder="Nombre como aparece en la tarjeta" required="" type="text"/>
+<p class="error-camp" id="titularError"></p>
+</div>
+<div class="camp camp-ample">
+<label for="numTargeta">Número de tarjeta <span aria-hidden="true" class="obligatori">*</span></label>
+<input aria-describedby="numTargetaError" autocomplete="cc-number" disabled="" id="numTargeta" inputmode="numeric" maxlength="19" pattern="[0-9]{4} ?[0-9]{4} ?[0-9]{4} ?[0-9]{4}" placeholder="1234 5678 9012 3456" required="" type="text"/>
+<p class="error-camp" id="numTargetaError"></p>
+</div>
+<div class="camp">
+<label for="caducitat">Caducidad <span aria-hidden="true" class="obligatori">*</span></label>
+<input aria-describedby="caducitatError" autocomplete="cc-exp" disabled="" id="caducitat" maxlength="5" pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="MM/AA" required="" type="text"/>
+<p class="error-camp" id="caducitatError"></p>
+</div>
+<div class="camp">
+<label for="cvv">CVV <span aria-hidden="true" class="obligatori">*</span></label>
+<input aria-describedby="cvvAjuda cvvError" autocomplete="cc-csc" disabled="" id="cvv" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" placeholder="123" required="" type="text"/>
+<p class="ajuda-camp" id="cvvAjuda">Código de seguridad: los 3 números del dorso de la tarjeta.</p>
+<p class="error-camp" id="cvvError"></p>
+</div>
+</div>
+<label class="opcio">
+<input disabled="" name="pagament" type="radio" value="paypal"/>
+<span class="opcio-text">PayPal</span>
+<span aria-hidden="true" class="opcio-icones">
+<i class="fa-brands fa-paypal"></i>
+</span>
+</label>
+<div class="dades" hidden="" id="dadesPaypal">
+<div class="camp camp-ample">
+<label for="emailPaypal">Email de PayPal <span aria-hidden="true" class="obligatori">*</span></label>
+<input aria-describedby="emailPaypalError" autocomplete="email" disabled="" id="emailPaypal" placeholder="tu@email.com" type="email"/>
+<p class="error-camp" id="emailPaypalError"></p>
+</div>
+</div>
+<label class="opcio">
+<input disabled="" name="pagament" type="radio" value="bizum"/>
+<span class="opcio-text">Bizum</span>
+<span aria-hidden="true" class="opcio-icones">
+<i class="fa-solid fa-mobile-screen-button"></i>
+</span>
+</label>
+<div class="dades" hidden="" id="dadesBizum">
+<div class="camp camp-ample">
+<label for="telBizum">Teléfono asociado a Bizum <span aria-hidden="true" class="obligatori">*</span></label>
+<input aria-describedby="telBizumError" autocomplete="tel-national" disabled="" id="telBizum" maxlength="11" pattern="[0-9]{3} ?[0-9]{3} ?[0-9]{3}" placeholder="633 160 252" type="tel"/>
+<p class="error-camp" id="telBizumError"></p>
+</div>
+</div>
+<label class="opcio">
+<input disabled="" name="pagament" type="radio" value="cash"/>
+<span class="opcio-text">Efectivo (contra reembolso)</span>
+<span aria-hidden="true" class="opcio-icones">
+<i class="fa-solid fa-money-bill-wave"></i>
+</span>
+</label>
+<p class="dades dades-text" hidden="" id="dadesEfectiu">Pagarás en efectivo al recibir el pedido.</p>
+<label class="opcio">
+<input disabled="" name="pagament" type="radio" value="bank transfer"/>
+<span class="opcio-text">Transferencia bancaria</span>
+<span aria-hidden="true" class="opcio-icones">
+<i class="fa-solid fa-building-columns"></i>
+</span>
+</label>
+<p class="dades dades-text" hidden="" id="dadesTransferencia">Realiza la transferencia a ES00 0000 0000 0000 0000 0000 indicando tu nombre. El pedido se enviará al recibir el pago.</p>
+</div>
+</section>
+</form>
+<section class="caixa confirmacio" hidden="" id="confirmacio">
+<h2>Pedido nº <span id="numComanda"></span></h2>
+<p>Gracias por comprar en Sacatge. Hemos recibido tu pedido.</p>
+<p><strong>Dirección:</strong> <span id="confAdreca"></span></p>
+<p><strong>Método de pago:</strong> <span id="confPagament"></span></p>
+<p id="confInstruccions"></p>
+<p>En <a href="../order/order.html">Mis pedidos</a> puedes ver su estado y cancelarlo mientras no se haya enviado.</p>
+<div class="confirmacio-enllacos">
+<a class="boto-principal" href="../order/order.html" id="veureComanda">Ver detalles</a>
+<a class="tornar" href="../categories/categories.html">Seguir comprando</a>
+</div>
+</section>
+<aside class="checkout-lateral">
+<section aria-labelledby="titolResum" class="resum">
+<h2 id="titolResum">Resumen del pedido</h2>
+<table class="resum-taula">
+<thead>
+<tr>
+<th>Imagen</th>
+<th>Producto</th>
+<th>Precio</th>
+<th>Cantidad</th>
+<th>Descuento</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+<tbody id="resum"></tbody>
+</table>
+<dl class="resum-totals">
+<div>
+<dt>Productos</dt>
+<dd id="subtotal"></dd>
+</div>
+<div>
+<dt>Envío</dt>
+<dd id="enviament"></dd>
+</div>
+<div class="resum-total">
+<dt>Total</dt>
+<dd id="total"></dd>
+</div>
+</dl>
+</section>
+<div class="checkout-accions" id="accions">
+<label class="acceptar">
+<input form="formPagament" id="politica" name="politica" type="checkbox"/>
+<span>He leído y acepto las <a href="/sacatge-pages/legal/condiciones.html" target="_blank">condiciones de venta</a></span>
+</label>
+<button class="boto-principal" form="formPagament" id="confirmar" type="button">Confirmar pedido</button>
+<p id="missatge" role="alert"></p>
+<p class="nota">Al confirmar verás el número de tu pedido y podrás seguir su estado en <a href="../order/order.html">Mis pedidos</a>.</p>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<footer id="contacto"></footer>
+</body>
+</html>

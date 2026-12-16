@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mis direcciones - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles/normalize.css" rel="stylesheet"/>
+<link href="../styles/template_grid3.css" rel="stylesheet"/>
+<link href="../styles/style.css" rel="stylesheet"/>
+
+<link href="address.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main class="direcciones">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h1>Mis direcciones</h1>
+<div class="direcciones-botones">
+<a class="boton-azul" href="addressAfegir.html">Añadir dirección</a>
+</div>
+<p id="mensaje"></p>
+</div>
+</div>
+<div class="row" id="listaDirecciones"></div>
+</div>
+</main>
+<div class="modal-overlay" id="deleteModal">
+<div class="modal-container">
+<div class="modal-icon">⚠</div>
+<h3 class="modal-title">¿Estás seguro?</h3>
+<p class="modal-description">
+                Vas a eliminar la dirección <strong id="nombreDireccion"></strong>. Esta acción no se puede deshacer.
+            </p>
+<p class="error-borrar" id="errorBorrar"></p>
+<div class="modal-actions">
+<button class="btn btn-cancel" id="btnCancel">Cancelar</button>
+<button class="btn btn-confirm" id="btnConfirm">Sí, eliminar</button>
+</div>
+</div>
+</div>
+<footer id="contacto"></footer>
+</body>
+</html>

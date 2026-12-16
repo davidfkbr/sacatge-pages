@@ -1,0 +1,109 @@
+.login {
+    background-color: var(--frosted-mist);
+    padding: 60px 20px;
+}
+
+.centrar-caja {
+    display: flex;
+    justify-content: center;
+}
+
+.login-caja {
+    background-color: var(--polar-snow);
+    border-radius: 8px;
+    padding: 30px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.login-caja h1 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.login-caja p {
+    font-size: 14px;
+    text-align: center;
+}
+
+.form-cuenta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-cuenta label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.form-cuenta input,
+.form-cuenta select {
+    padding: 10px;
+    border: 1px solid var(--frosted-mist);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-cuenta .check {
+    font-weight: normal;
+}
+
+.form-cuenta .check input {
+    padding: 0;
+    margin-right: 6px;
+}
+
+.boto-iniciar {
+    display: flex;
+    justify-content: center;
+}
+
+.form-cuenta .boton-azul {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    max-width: 200px;
+}
+
+.login-error {
+    color: #c0392b;
+    min-height: 18px;
+}
+
+.login-registro a {
+    color: var(--glacier-blue);
+    font-weight: bold;
+}
+
+.campo label {
+    display: block;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+}
+
+#id_type {
+    max-height: 38.09px;
+}
+
+.form-cuenta input:focus,
+.form-cuenta select:focus {
+    border: 2px solid var(--glacier-blue);
+    outline: none;
+}
+
+.form-cuenta input.error,
+.form-cuenta select.error {
+    border: 2px solid #b3261e;
+    outline-color: #b3261e;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    .columna-registro {
+        width: 80%;
+    }
+}

@@ -1,0 +1,282 @@
+.historia,
+.equipo {
+    padding: 50px 0;
+}
+
+.historia h2,
+.valores h2,
+.equipo h2,
+.llamada h2 {
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.historia p {
+    line-height: 1.6;
+}
+
+.cifras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cifra {
+    background-color: var(--baltic-navy);
+    color: var(--polar-snow);
+    border-radius: 8px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.cifra .numero {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--glacier-blue);
+}
+
+.cifra .etiqueta {
+    display: block;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.valores .tarjeta i {
+    font-size: 28px;
+    color: var(--glacier-blue);
+}
+
+.valores .tarjeta h3 {
+    margin-bottom: 8px;
+}
+
+.equipo {
+    padding: 50px 0;
+}
+
+.historia h2,
+.valores h2,
+.equipo h2,
+.llamada h2 {
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.historia p {
+    line-height: 1.6;
+}
+
+.cifras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cifra {
+    background-color: var(--baltic-navy);
+    color: var(--polar-snow);
+    border-radius: 8px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.cifra .numero {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--glacier-blue);
+}
+
+.cifra .etiqueta {
+    display: block;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.valores .tarjeta i {
+    font-size: 28px;
+    color: var(--glacier-blue);
+}
+
+.valores .tarjeta h3 {
+    margin-bottom: 8px;
+}
+
+.linea-tiempo {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    border-left: 3px solid var(--glacier-blue);
+}
+
+.linea-tiempo li {
+    position: relative;
+    padding: 0 0 25px 25px;
+}
+
+.linea-tiempo li::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 4px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--polar-snow);
+    border: 3px solid var(--baltic-navy);
+    box-sizing: border-box;
+}
+
+.linea-tiempo .anyo {
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--nordic-night);
+}
+
+.linea-tiempo p {
+    margin: 4px 0 0;
+}
+
+.equipo {
+    background-color: var(--frosted-mist);
+}
+
+.equipo [class*="col-"] {
+    margin-bottom: 20px;
+}
+
+.persona {
+    background-color: var(--polar-snow);
+    border-radius: 8px;
+    padding: 25px 20px;
+    text-align: center;
+    height: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.persona .avatar {
+    display: block;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid var(--baltic-navy);
+}
+
+.persona h3 {
+    margin-bottom: 2px;
+}
+
+.persona .cargo {
+    margin-top: 0;
+    color: var(--glacier-blue);
+    font-weight: bold;
+}
+
+.llamada {
+    background-color: var(--baltic-navy);
+    color: var(--polar-snow);
+    text-align: center;
+    padding: 50px 0;
+}
+
+@media only screen and (max-width: 767px) {
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+
+section[id] {
+    scroll-margin-top: 80px;
+}
+
+.bloque {
+    padding: 50px 0;
+}
+
+.bloque-gris {
+    background-color: var(--frosted-mist);
+}
+
+.bloque h2 {
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.bloque p {
+    line-height: 1.6;
+}
+
+.lista-iconos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-iconos li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--polar-snow);
+    border: 1px solid var(--frosted-mist);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+
+.lista-iconos i {
+    width: 24px;
+    text-align: center;
+    color: var(--glacier-blue);
+    font-size: 18px;
+}
+
+.articulo {
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--frosted-mist);
+    margin-bottom: 20px;
+}
+
+.articulo .fecha {
+    font-size: 12px;
+    color: var(--glacier-blue);
+    font-weight: bold;
+}
+
+.articulo h3 {
+    margin: 8px 0;
+}
+
+.indice {
+    padding: 20px 0;
+    background-color: var(--polar-snow);
+    border-bottom: 1px solid var(--frosted-mist);
+}
+
+.indice h2 {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.indice ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}

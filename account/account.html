@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mi área personal - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles/normalize.css" rel="stylesheet"/>
+<link href="../styles/template_grid3.css" rel="stylesheet"/>
+<link href="../styles/style.css" rel="stylesheet"/>
+<link href="account.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main class="area-personal">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h1 id="saludo">Mi área personal</h1>
+<p class="subtitulo">Gestiona tus datos y tu cuenta</p>
+</div>
+</div>
+<div class="row">
+<div class="col-6">
+<div class="caja" id="cajaDatos">
+<div class="caja-titulo">
+<h2>Mis datos</h2>
+<button class="btn-editar" id="editar" type="button">
+<i class="fa-solid fa-pen"></i> Editar
+                            </button>
+</div>
+<form id="formDatos">
+<fieldset disabled="" id="campos">
+<div class="campos">
+<div>
+<label for="nombre">Nombre</label>
+<input disabled="" id="nombre" maxlength="50" minlength="2" required="" type="text"/>
+</div>
+<div>
+<label for="apellidos">Apellidos</label>
+<input disabled="" id="apellidos" maxlength="80" minlength="2" required="" type="text"/>
+</div>
+<div>
+<label for="email">Email</label>
+<input disabled="" id="email" required="" type="email"/>
+</div>
+<div>
+<label for="telefono">Teléfono</label>
+<input disabled="" id="telefono" pattern="\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}" placeholder="+34 600 000 000" required="" type="tel"/>
+</div>
+<div class="solo-edicion">
+<label for="password">Nueva contraseña</label>
+<input disabled="" id="password" minlength="8" placeholder="Déjala vacía para no cambiarla" type="password"/>
+</div>
+<div class="solo-edicion">
+<label for="password2">Repetir contraseña</label>
+<input disabled="" id="password2" minlength="8" type="password"/>
+</div>
+</div>
+</fieldset>
+<p class="nota-datos">Para cambiar tus datos o tu contraseña, pulsa "Editar".</p>
+<div class="botones-form" hidden="" id="botonesForm">
+<button class="btn-guardar" disabled="" id="guardar" type="button">Guardar</button>
+<button class="btn-cancelar" disabled="" id="cancelar" type="button">Cancelar</button>
+</div>
+<p id="mensaje"></p>
+</form>
+</div>
+</div>
+<div class="col-6">
+<div class="caja">
+<div class="caja-titulo">
+<h2>Mi cuenta</h2>
+</div>
+<div class="accesos">
+<a class="acceso" href="/sacatge-pages/order/order.html">
+<i class="fa-solid fa-box"></i>
+                                Mis pedidos
+                            </a>
+<a class="acceso" href="/sacatge-pages/address/address.html">
+<i class="fa-solid fa-location-dot"></i>
+                                Mis direcciones
+                            </a>
+<a class="acceso" href="/sacatge-pages/cart/cart.html">
+<i class="fa-solid fa-cart-shopping"></i>
+                                Mi carrito
+                            </a>
+<a class="acceso salir" href="/sacatge-pages/logout/logout.html">
+<i class="fa-solid fa-right-from-bracket"></i>
+                                Cerrar sesión
+                            </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer id="contacto"></footer>
+</body>
+</html>

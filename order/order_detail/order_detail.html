@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalles del pedido - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../styles/template_grid3.css" rel="stylesheet"/>
+<link href="order_detail.css" rel="stylesheet"/>
+<link href="../../styles/colores.css" rel="stylesheet"/>
+<link href="../../styles/style.css" rel="stylesheet"/>
+<script src="../../apiAccess/crud.js"></script>
+<script src="../../menuUsuario.js"></script>
+<script src="../../cabecera.js"></script>
+<script src="../../pie.js"></script>
+
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main class="container detall">
+<div class="row capcalera">
+<div class="col-8">
+<h1>Detalles del pedido nº <span id="orderNumber"></span></h1>
+</div>
+<div class="col-4 capcalera-accions">
+<a class="tornar" href="../order.html">← Volver a mis pedidos</a>
+</div>
+</div>
+<div class="row blocs">
+<div class="col-4 col-bloc">
+<section class="bloc">
+<h2>Pedido</h2>
+<p><span class="etiqueta">Fecha:</span> <span id="orderDate"></span></p>
+<p><span class="etiqueta">Método de pago:</span> <span id="orderPaymentMethod"></span></p>
+<p><span class="etiqueta">Estado:</span> <span class="estat" id="orderStatus"></span></p>
+</section>
+</div>
+<div class="col-4 col-bloc">
+<section class="bloc">
+<h2>Datos del cliente</h2>
+<p><span class="etiqueta">Nombre:</span> <span id="customerName"></span></p>
+<p><span class="etiqueta">Email:</span> <span id="customerEmail"></span></p>
+<p><span class="etiqueta">Teléfono:</span> <span id="customerPhone"></span></p>
+<p><span class="etiqueta" id="tipoDocumento"></span> <span id="customerDocument"></span></p>
+</section>
+</div>
+<div class="col-4 col-bloc">
+<section class="bloc">
+<h2>Dirección de envío</h2>
+<p><span class="etiqueta">Nombre dirección:</span> <span id="customerAddressName"></span></p>
+<p><span class="etiqueta">Dirección:</span> <span id="customerAddress"></span></p>
+</section>
+</div>
+</div>
+<div class="row">
+<div class="col-12 capcalera-linies">
+<h2 class="titol-seccio">Productos del pedido</h2>
+<p class="total-ordre">Total: <span id="orderTotal"></span></p>
+</div>
+</div>
+<div class="row">
+<div class="col-12">
+<div class="linies-ordre">
+<table>
+<thead>
+<tr>
+<th>Nombre del producto</th>
+<th>Precio unitario</th>
+<th>Cantidad</th>
+<th>Descuento</th>
+<th>Precio total</th>
+</tr>
+</thead>
+<tbody id="orderProducts">
+</tbody>
+<tfoot>
+<tr class="linia-enviament">
+<td class="etiqueta-enviament" colspan="4">Coste de envío</td>
+<td id="orderShippingCost"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</div>
+</main>
+<footer id="contacto"></footer>
+</body>
+</html>

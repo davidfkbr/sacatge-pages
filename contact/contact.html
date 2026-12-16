@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contactar - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="/sacatge-pages/styles/normalize.css" rel="stylesheet"/>
+<link href="/sacatge-pages/styles/template_grid3.css" rel="stylesheet"/>
+<link href="/sacatge-pages/styles/style.css" rel="stylesheet"/>
+<link href="/sacatge-pages/contact/contact.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main class="contactar">
+<div class="container-fluid">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h1>Contactar</h1>
+<p>¿Tienes dudas sobre un producto o necesitas un presupuesto a medida? Escríbenos y te respondemos en menos de 24 horas.</p>
+</div>
+</div>
+<div class="row">
+<div class="col-7">
+<form class="form-contacto" id="formContacto" novalidate="">
+<p class="nota-obligatorios">* Campos obligatorios</p>
+<div class="campo">
+<label for="nombre">Nombre *</label>
+<input aria-describedby="error-nombre" autocomplete="name" disabled="" id="nombre" name="nombre" placeholder="Ej.: María García" required="" type="text"/>
+<p class="error-campo" hidden="" id="error-nombre"></p>
+</div>
+<div class="campo">
+<label for="email">Correo electrónico *</label>
+<input aria-describedby="error-email" autocomplete="email" disabled="" id="email" name="email" placeholder="Ej.: maria@ejemplo.com" required="" type="email"/>
+<p class="error-campo" hidden="" id="error-email"></p>
+</div>
+<div class="campo">
+<label for="asunto">Asunto *</label>
+<input aria-describedby="error-asunto" disabled="" id="asunto" name="asunto" placeholder="Ej.: Presupuesto de sacos de yute" required="" type="text"/>
+<p class="error-campo" hidden="" id="error-asunto"></p>
+</div>
+<div class="campo">
+<label for="mensaje">Mensaje *</label>
+<textarea aria-describedby="error-mensaje" disabled="" id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas: producto, cantidad, plazo…" required="" rows="6"></textarea>
+<p class="error-campo" hidden="" id="error-mensaje"></p>
+</div>
+<button disabled="" type="submit">Enviar mensaje</button>
+<p class="error-envio" hidden="" id="errorEnvio" role="alert">No se ha podido enviar el mensaje. Inténtalo de nuevo en unos minutos.</p>
+<p class="mensaje-enviado" hidden="" id="mensajeEnviado" role="status">¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.</p>
+</form>
+</div>
+<div class="col-5">
+
+
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer id="contacto"></footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mi carrito - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles/template_grid3.css" rel="stylesheet"/>
+<link href="../styles/style.css" rel="stylesheet"/>
+
+<link href="cart.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main class="carret container">
+<div class="row">
+<div class="col-12">
+<h1>Mi carrito</h1>
+<a class="tornar" href="../categories/categories.html"><i class="fa-solid fa-arrow-left"></i> Seguir comprando</a>
+<p id="missatge"></p>
+</div>
+</div>
+<div class="row">
+<div class="col-12 linies-carret">
+<table>
+<thead>
+<tr>
+<th>Imagen</th>
+<th>Producto</th>
+<th>Precio unitario</th>
+<th>Cantidad</th>
+<th>Descuento</th>
+<th>Subtotal</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody id="linies"></tbody>
+<tfoot>
+<tr>
+<td class="total-label" colspan="5">Total</td>
+<td class="total-valor"><span id="total"></span></td>
+<td></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<div class="row">
+<div class="col-12 accions">
+<button class="boto-comprar" disabled="" id="botoComprar" type="button">Comprar</button>
+</div>
+</div>
+</main>
+<div class="container-fluid separador"></div>
+<footer id="contacto"></footer>
+<div class="modal-overlay" id="deleteModal">
+<div class="modal-container">
+<div class="modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+<h3 class="modal-title">¿Quitar producto?</h3>
+<p class="modal-description">
+                Vas a quitar <strong id="nomProducteModal"></strong> del carrito.
+            </p>
+<div class="modal-actions">
+<button class="btn btn-cancel" id="btnDeleteNo" type="button">Cancelar</button>
+<button class="btn btn-confirm" id="btnDeleteYes" type="button">Sí, quitar</button>
+</div>
+</div>
+</div>
+</body>
+</html>

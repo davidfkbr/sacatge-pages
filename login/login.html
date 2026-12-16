@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iniciar sesión - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles/normalize.css" rel="stylesheet"/>
+<link href="../styles/template_grid3.css" rel="stylesheet"/>
+<link href="../styles/style.css" rel="stylesheet"/>
+<link href="login.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+
+
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main>
+<div class="container-fluid login">
+<div class="container">
+<div class="row centrar-caja">
+<div class="col-6">
+<div class="login-caja">
+<h1>Iniciar sesión</h1>
+<p>Accede a tu cuenta para gestionar tus pedidos y direcciones.</p>
+<form class="form-cuenta" id="loginForm" novalidate="">
+<label for="email">Email *</label>
+<input disabled="" id="email" name="email" placeholder="tu@email.com" required="" type="email"/>
+<label for="password">Contraseña *</label>
+<input disabled="" id="password" name="password" placeholder="Tu contraseña" required="" type="password"/>
+<div class="boto-iniciar">
+<button class="boton-azul" disabled="" id="inicia" type="submit">Iniciar sesión</button>
+</div>
+</form>
+<p class="login-error" id="error-message"></p>
+<p class="login-registro">¿No tienes cuenta? <a href="../register/register.html">Regístrate</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer id="contacto"></footer>
+</body>
+</html>

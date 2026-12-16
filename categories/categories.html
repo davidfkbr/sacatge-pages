@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/>
+<!-- Etiqueta de Google (Analytics) -->
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Productos - Sacatge</title>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles/normalize.css" rel="stylesheet"/>
+<link href="../styles/template_grid3.css" rel="stylesheet"/>
+<link href="../styles/style.css" rel="stylesheet"/>
+<link href="categories.css" rel="stylesheet"/>
+<script src="/sacatge-pages/apiAccess/crud.js"></script>
+<script src="/sacatge-pages/menuUsuario.js"></script>
+<script src="/sacatge-pages/cabecera.js"></script>
+<script src="/sacatge-pages/pie.js"></script>
+<script src="/sacatge-pages/descuentos.js"></script>
+<script src="/sacatge-pages/cart/addCart.js"></script>
+<script src="categories.js"></script>
+<link href="/sacatge-pages/img/logo-s.svg" rel="icon"/><style>.modal-overlay{display:none}.demo-note{max-width:60rem;margin:2rem auto;padding:1rem}.fa-cart-shopping:before{content:"🛒"}.fa-user:before{content:"♙"}.fa-magnifying-glass:before{content:"⌕"}.fa-leaf:before{content:"♧"}.fa-shield-halved:before{content:"◇"}.fa-wind:before{content:"≋"}.fa-bars:before{content:"☰"}.fa-envelope:before{content:"✉"}.fa-location-dot:before{content:"⌖"}</style><script defer="" src="/sacatge-pages/demo-controls.js"></script></head>
+<body>
+<header id="cabecera"></header>
+<main class="categorias">
+<div class="container-fluid">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<nav aria-label="Migas de pan" class="migas">
+<ol id="migas">
+<li><a href="/sacatge-pages/index.html" title="Ir al inicio">Inicio</a></li>
+<li><a href="/sacatge-pages/categories/categories.html" title="Ver todos los productos">Productos</a></li>
+</ol>
+</nav>
+<h1>Explora nuestras categorías</h1>
+<div class="lista-categorias" id="listaCategorias"></div>
+<label class="select-categorias-label" for="selectCategorias">Categoría</label>
+<select class="select-categorias" id="selectCategorias"></select>
+</div>
+</div>
+<section class="productos">
+<div class="row">
+<div class="col-12">
+<h2 id="tituloProductos">Todos los productos</h2>
+<p class="aviso-categoria" id="avisoCategoria" role="status"></p>
+<p id="descripcionCategoria"></p>
+<p class="resultados-busqueda" hidden="" id="resultadosBusqueda">
+<span id="textoBusqueda"></span>
+<button class="quitar-busqueda" id="quitarBusqueda" type="button">Quitar búsqueda</button>
+</p>
+<label class="solo-descuento" for="soloDescuento">
+<input id="soloDescuento" type="checkbox"/>
+                                Solo productos en descuento
+                            </label>
+<p id="mensaje" role="status"></p>
+</div>
+</div>
+<div class="row" id="listaProductos"></div>
+</section>
+</div>
+</div>
+</main>
+<footer id="contacto"></footer>
+</body>
+</html>

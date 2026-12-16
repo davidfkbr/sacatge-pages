@@ -1,0 +1,33 @@
+.legal {
+    padding: 40px 0 60px;
+}
+
+.legal h1 {
+    font-size: 32px;
+    margin-top: 0;
+}
+
+
+.legal section {
+    scroll-margin-top: 80px;
+    margin-top: 35px;
+}
+
+.legal h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.legal p {
+    line-height: 1.6;
+}
+
+.legal h3 {
+    font-size: 17px;
+    margin: 20px 0 6px;
+}
+
+.legal ul {
+    line-height: 1.6;
+    padding-left: 20px;
+}
