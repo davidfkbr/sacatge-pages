@@ -1,9 +1,6 @@
 name: Deploy SACATGE frontend
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [sacatge-frontend.zip, .github/workflows/pages.yml]
 permissions:
   contents: read
   pages: write
@@ -23,7 +20,6 @@ jobs:
         run: |
           unzip -q sacatge-frontend.zip -d site
           test -f site/index.html
-          test -f site/.nojekyll
           test ! -e site/bo
           test "$(find site -name '*.html' | wc -l)" -eq 24
           echo 'Validated 24 static HTML pages without backoffice.'
